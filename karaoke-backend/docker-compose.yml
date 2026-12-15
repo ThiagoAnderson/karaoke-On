@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: karaoke-db
+    environment:
+      POSTGRES_DB: karaoke_dev
+      POSTGRES_USER: karaoke
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
